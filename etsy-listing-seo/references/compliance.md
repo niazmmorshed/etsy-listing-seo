@@ -1,0 +1,144 @@
+# Compliance checks
+
+Run these on every listing before presenting or applying anything. A removed listing ranks nowhere, and
+Etsy says intellectual-property problems and cases lower a shop's search placement.
+
+Verified 2026-12-06 against Etsy's policy and Seller Handbook pages. Policy wording changes; when a
+decision depends on exact wording, read the current page (links at the end) and check
+`get_etsy_updates` with `kind: "policies"`. This file is a checklist, not legal advice; a real legal
+question belongs with the seller or a lawyer.
+
+## Contents
+
+1. Creativity Standards: is the item allowed, and labelled correctly
+2. Listing image rules by item type
+3. AI use and disclosure
+4. Intellectual property
+5. Accuracy of claims
+6. Platform rules
+7. What to do when something fails
+8. Sources
+
+## 1. Creativity Standards
+
+Since July 2024 every item must fit one of four categories. The listing must be labelled with the one
+that is true.
+
+| Category | Means | Typical risk |
+|---|---|---|
+| Made by | The seller makes it by hand or with tools, from their own original design | Calling an outsourced item "made by" |
+| Designed by | The seller's original design, produced by a production partner (print-on-demand sits here) or delivered digitally | Supplier stock designs, bought templates, designs the seller did not create |
+| Handpicked by | Vintage (20+ years old) or curated items | Newer goods labelled vintage |
+| Sourced by | Craft and party supplies that enable creativity | Finished commercial goods resold unchanged |
+
+**Print-on-demand**
+
+- Allowed only with the seller's own original design. In June 2025 Etsy removed the wording that had
+  accepted items made "using a templated design or pattern", so a purchased or supplier-provided
+  template sold as is does not qualify.
+- A production partner must be disclosed on the listing. In the data connector, `who_made:
+  "someone_else"` requires `production_partner_ids`. Read the listing's current values; do not change
+  who-made or partners unless the seller confirms what is true.
+- The description should not imply the seller physically makes the piece when a partner does.
+  "Designed by us, made to order by our production partner" is accurate and reassuring.
+
+**Reselling.** Buying finished items and reselling them as handmade or as one's own design is not
+allowed and is a common cause of shop suspension.
+
+## 2. Listing image rules by item type
+
+Etsy's Listing Image Requirements were updated on October 22, 2026, with clarifications on November 6.
+All item types share one rule: **images must accurately show what the buyer receives** (colour,
+condition, scale, materials). Editing may fix lighting, exposure, cropping and backgrounds; it may not
+change the product's colour, texture or condition, remove defects, or alter the design.
+
+| Item type | Requirement |
+|---|---|
+| Physical items the shop makes or sources | At least one unedited photo of the actual item against a real background. Cropping, resizing and a watermark are allowed on it (clarified Nov 6). It need not be the first photo, and one is enough for all variations |
+| Print-on-demand (original designs on standard base products) | A real photo is not stated for this category. Stock mockups are allowed when the mockup's owner has authorised their use (supplier mockups normally are). They must still show the product accurately |
+| Customised and made-to-order | Use photos of real, finished items made in the past, so buyers can judge the work |
+| Digital downloads | Show a visual preview or excerpt of what the buyer receives. Items with no visual element may use representative imagery if it does not mislead |
+| Patterns, recipes, seeds and similar guides | At least one real, unedited photo of something made with the product. AI images cannot be the only images of the finished result |
+
+Enforcement: Etsy shows an AI-detection prompt in the listing form for some sellers, says it will
+extend guidance to existing listings "over time", and stronger enforcement of the unedited-photo rule
+has been reported for early 2027. Treat the rules as in force now.
+
+**How to use this:** identify which row applies (a personalised print-on-demand item touches two rows),
+check the listing's images against it with `get_my_listing` `include: ["images"]`, and report gaps as
+things for the seller to do. When unsure which row applies, say so and point to the policy page.
+A real photo of a finished piece is always safe and also helps conversion.
+
+## 3. AI use and disclosure
+
+- An item created with AI must be disclosed as such, and AI-generated work cannot be presented as
+  handmade or entirely the seller's own.
+- Say in the description when listing images were AI-edited or have AI-generated backgrounds.
+  Suggested line: `Some listing images use digitally generated backgrounds; the product itself is shown as made.`
+- Patterns, recipes and guides created solely with AI cannot be sold.
+- Listings generated by bots with no human involvement are banned and may get the shop removed. Copy
+  drafted with this skill must be reviewed and approved by the seller before it goes live; never create
+  or publish listings in bulk without that review.
+- Etsy's article notes that California's SB 1050 (from January 1, 2027) requires disclosure for listing
+  images or videos that prominently feature AI-generated synthetic performers when they may reach
+  California buyers. An AI-generated model wearing the item falls in that area; flag it.
+- If a buyer opens a case over materially misleading images, the seller may have to refund.
+
+## 4. Intellectual property
+
+Check the title, tags, description, alt text and the design itself.
+
+- No brand names, logos, characters, film or show titles, sports teams, celebrities, song lyrics or
+  slogans the seller has no licence for. This includes tags, where sellers most often slip.
+- No "dupe", "replica", "knockoff", "lookalike", or "inspired by [brand]" wording. For jewelry this
+  covers well-known designer motifs and house names.
+- No competitor shop names as keywords.
+- Describing compatibility is the narrow exception ("fits Apple Watch 41 mm") and must be worded as
+  compatibility, not as the brand's product.
+- If the design itself appears to copy a protected work, say so plainly; SEO cannot fix it.
+
+`scripts/check_listing.py` flags a watch-list of common brand terms and risky words. It is a prompt to
+look, not a clearance: absence of a warning does not mean a term is safe.
+
+## 5. Accuracy of claims
+
+- **Materials.** Use the supplier's or maker's exact specification. For jewelry: "gold plated", "gold
+  filled", "gold vermeil" and "solid gold" are different things; "sterling silver" means 925 silver;
+  name the base metal. State plating thickness or karat only when known.
+- **Performance.** "Hypoallergenic", "waterproof", "tarnish-free", "nickel-free" only when the supplier
+  states it.
+- **Health.** No medical or healing claims for any product.
+- **Children.** Items for babies and children fall under a policy Etsy tightened on June 2, 2026.
+  Jewelry for infants is a high-risk area; flag it and point the seller to the policy.
+- **Environmental.** EU green-claims rules apply to trader listings from September 27, 2026. Avoid
+  vague claims such as "eco-friendly" or "sustainable" unless the seller can substantiate them.
+- **Origin and maker.** Do not say "handmade", "made in [place]" or "small batch" unless true.
+- **Size and scale.** Dimensions in the description must match the photos and the item.
+
+## 6. Platform rules
+
+- Keep payment and extra charges on Etsy. Since July 9, 2026 extra charges must go through Custom
+  Orders or paid options, and asking for payment off Etsy after checkout is banned. No payment links,
+  phone numbers or email addresses in listings.
+- Never write, buy, or reward reviews, and never ask for a specific rating.
+- Listings sold to EU buyers need the product-safety (GPSR) details filled in.
+- Purchase Protection and Etsy's case process expect prompt replies; slow replies raise case rate.
+- Prohibited items include natural animal fur since August 11, 2026 (vintage included).
+
+## 7. What to do when something fails
+
+1. Do not write the non-compliant wording. Offer the accurate alternative.
+2. Put the issue first under "For you to do", with the reason in one line and the page to read.
+3. If the listing itself may not be allowed (design not original, resold item, banned product), say so
+   before doing any SEO work on it; ranking a listing that gets removed wastes the seller's money.
+4. Do not change who-made, production partners, images or product claims on the seller's behalf.
+
+## 8. Sources
+
+- Creativity Standards: https://www.etsy.com/legal/creativity/
+- Listing Image Requirements: https://www.etsy.com/legal/policy/listing-image-requirements/253962679005
+- AI and image updates (Seller Handbook, Oct 2026): https://www.etsy.com/seller-handbook/article/1522733284810
+- Seller Policy: https://www.etsy.com/legal/sellers
+- Intellectual Property Policy: https://www.etsy.com/legal/ip
+- Prohibited Items Policy: https://www.etsy.com/legal/prohibited
+- Independent tracking of policy changes: https://www.cindylouwho2.com/blog
