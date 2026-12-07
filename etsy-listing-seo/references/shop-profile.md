@@ -1,8 +1,9 @@
 # Shop profile
 
-Defaults for the shop this skill works on. Fill in the blanks once and keep the file up to date. Where
-a line is blank, find the answer from the shop's own data (`list_my_shops`, `get_my_shop`, the listing
-itself) and ask the seller only for what cannot be read.
+Facts about the shop this skill works on, and choices the seller has stated. This file holds no SEO
+rules: those live in the other reference files and come from research. Where a line is blank, read the
+answer from the shop's own data (`list_my_shops`, `get_my_shop`, the listing itself) and ask the seller
+only for what cannot be read.
 
 ## The shop
 
@@ -55,20 +56,23 @@ Use the lines that match how the shop's items are made. Details and sources are 
 - Vintage means at least 20 years old. Supplies must be for making or celebrating, not finished goods
   resold unchanged.
 
-## Shop-specific notes
+## The seller's stated choices
 
-Record anything learned about this shop that should shape future runs: recurring listing problems,
-claims the seller has confirmed or ruled out, terms that reliably bring orders, seasonal products.
+Only what the seller has said directly, in their own words, with the date. A choice recorded here is
+applied exactly as written and no further. It is a business decision, not an SEO rule, and when it
+costs search visibility say so once so the seller can decide knowingly.
 
 -
 
-## Output preferences
+Do not add entries from memory of other conversations, from logs, or from inference. If something
+remembered seems relevant, ask the seller in the current conversation first.
 
-- Deliver **listing copy only**: title, tags, description (plus attributes and alt text when they
-  change). A product image or spec sheet is supplied for reading, not as a request to make images.
-- **Tags comma-separated** on one line.
-- Keep explanations short. Lead with the copy.
-- **Translation languages and order, if translations are wanted:**
+## Output format
+
+Default: the listing copy first (title, tags comma-separated on one line, description), then the tag
+evidence line and the short notes described in Step 7 of `SKILL.md`. This skill reviews photos and
+advises on them; it does not create images. The seller's request in the current conversation overrides
+this default.
 
 ## Apply mode
 

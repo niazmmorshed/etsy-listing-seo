@@ -42,7 +42,7 @@ Cautions:
 | Almost no visits, no search terms | Not matching searches | Category, attributes, tag count and variety, title clarity | Full keyword pass |
 | Visits from odd or irrelevant terms | Wrong keywords | Search-term list against what the item is | Replace misleading tags, tighten title |
 | Visits from search, few favourites or orders | Thumbnail, price or page | First photo, total price against top results, photo count, reviews, options | Photo and offer changes first, copy second |
-| Good conversion, few visits | Too narrow | Tags all variations of one phrase | Widen tag coverage, fill attributes, add related listings |
+| Good conversion, few visits | Too narrow | Tags are reworded copies of one phrase, or have no evidence of demand | Add phrases with demand for other buyer intents, fill attributes, add related listings |
 | Visits mostly from ads or social, little from search | Organic matching weak | Search terms list | Keyword pass; keep the ad running only if profitable |
 | Orders fell while visits held | Conversion change | Price, shipping, processing time, a new bad review, stock or variation changes | Reverse the change or address the review |
 | Visits fell across the whole shop | Shop-level or seasonal | Shop stats year on year, service metrics, policy notices, Etsy updates | See section 4 |
@@ -71,6 +71,10 @@ Goal: tell the seller where effort pays, without spending credits on every listi
 4. **Report.** A short table (listing, visits, orders, bucket, single most valuable fix), the shop-level
    gaps, and a recommended order of work. Then ask which listings to optimize in full.
 5. Work the "Not found" bucket in batches of three to five so results can be measured.
+
+Tags shared between listings are not a defect and are not something to report or "fix"; Etsy's guidance
+does not ask similar listings to use different tags. A tag with no evidence of demand is the thing to
+flag, whether or not another listing uses it.
 
 Never deactivate, delete or let listings expire on the seller's behalf.
 

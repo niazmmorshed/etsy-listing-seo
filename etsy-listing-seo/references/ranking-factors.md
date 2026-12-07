@@ -51,6 +51,9 @@ a search cannot be rescued by good photos, and a listing that matches but does n
 | Phrase in both title and tags | Etsy's current guidance does not say this is weighted more. Do not repeat for its own sake | Unproven |
 | Semantic matching | Etsy's 2023 retrieval research describes neural matching that links related queries beyond exact words, with attributes and descriptions adding recall | Confirmed as research; production detail unknown |
 | Splitting a long phrase across two tags | Still lets the listing match the full query; the exact phrase in one field may do better | Consensus |
+| Same tags on several of a shop's listings | Etsy's guidance asks for varied tags within one listing. It does not ask similar listings to use different tags from each other, and does not warn against sharing | Etsy is silent |
+| Occasion and gift phrases | "Shopping occasions" and "who it's for" are tag types Etsy recommends; occasion and holiday attributes are only for items made for that occasion; in titles only when essential to the item | Confirmed |
+| A phrase nobody searches | A tag can only match a search that is typed. Etsy's long-tail advice is about phrases searched less often, not never | Confirmed (long-tail advice); the rest follows from how matching works |
 
 ## 3. Stage two: ranking factors
 
@@ -102,6 +105,10 @@ history, which is a ranking input. Sellers observe this; Etsy has not quantified
 | The first words of the title rank higher | False | Position does not affect ranking; it affects what shoppers read |
 | Add plural and misspelled tags | False | Etsy matches roots and redirects typos |
 | Repeat the category or attribute as a tag | Wasteful | They already act like tags |
+| Every listing needs tags no other listing in the shop uses | Not supported | Etsy's guidance is about variety within a listing; nothing says shared tags hurt |
+| A unique tag is worth having even if nobody searches it | False | It cannot match a search; the slot is wasted |
+| Removing holiday and gift words from tags or descriptions helps ranking | Not supported | Etsy's title guidance covers titles only; Etsy recommends occasion and gift-recipient tags and gift wording in descriptions |
+| A word must not appear in more than a few tags | Not an Etsy rule | Etsy asks for no reworded copies; separate searches that share the product noun are fine |
 | Repeating keywords in the description helps | Unproven | Etsy says not to list keywords; write for buyers |
 | New shops get a strong boost | Effectively false | No meaningful shop-level boost has been shown |
 | Free shipping guarantees top placement | False | One factor among many |
@@ -138,6 +145,7 @@ Run `get_etsy_updates` for anything after the verification date.
 - New Guidance for Listing Titles: https://www.etsy.com/seller-handbook/article/1399426136697
 - The Anatomy of a Well-Crafted Etsy Listing: https://www.etsy.com/seller-handbook/article/1347574487014
 - Shipping price and search: https://www.etsy.com/seller-handbook/article/1293023712519
+- 5 Ways to Optimize Your Etsy Shop's Keywords for the Holidays: https://www.etsy.com/seller-handbook/article/48045631964
 - SEO for Shop and Listing Pages: https://help.etsy.com/hc/en-us/articles/115015663987
 - Etsy retrieval research (2023): https://arxiv.org/abs/2306.04833
 - Etsy investor materials: https://investors.etsy.com

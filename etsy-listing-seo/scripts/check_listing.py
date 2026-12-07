@@ -17,6 +17,13 @@ Draft JSON
       "alt_texts": ["...", "..."],            optional, one per photo
       "attributes": ["Gold", "Birthday"],     optional, category/attribute values already set
       "protected_terms": ["name necklace"],   optional, search terms that already bring visits
+      "tag_demand": {"name necklace": 122654, "gift for mom": "shop search term"},
+                                              optional but expected: the evidence that buyers search
+                                              each tag (estimated monthly searches, or the source in
+                                              words such as "shop search term" or "etsy suggestion")
+      "previous": {"title": "...", "tags": ["..."], "description": "..."},
+                                              optional: the listing as it was, so the checker can
+                                              catch occasion, holiday or gift wording that vanished
       "ai_edited_images": false,              optional
       "extra_watchlist": ["some brand"]       optional, extra terms to flag
     }
@@ -26,6 +33,11 @@ Exit code is 1 when there is at least one ERROR, otherwise 0.
 ERROR  = Etsy will reject it, or it is a clear rule break. Fix it.
 WARN   = likely to cost ranking, clicks or compliance. Fix it or keep it for a stated reason.
 INFO   = something to look at or confirm.
+
+Two checks guard against common wrong turns. A tag with no evidence of demand is flagged,
+because a tag can only match a search someone types. Occasion, holiday or gift wording that
+was in the listing and is missing from the draft is flagged, because Etsy's guidance takes
+such wording out of titles only and recommends it in tags and descriptions.
 
 Limits verified against Etsy's Help Center and Open API on 2026-12-06. If Etsy changes a
 limit, update the constants below. The brand watch-list is a prompt to look, not a legal
@@ -52,7 +64,30 @@ GOOGLE_TITLE_PREVIEW = 60
 SNIPPET_PREVIEW = 160
 DESCRIPTION_THIN_CHARS = 300
 MAX_ALL_CAPS_WORDS = 3
-TAG_WORD_REUSE_WARN = 5                   # one word carrying this many tags or more
+TAG_WORD_REUSE_NOTE = 5                   # one word in this many tags or more: worth a look
+
+# Occasion, holiday and gift wording. Used to notice when it disappears from a listing.
+OCCASION_TERMS = {
+    "christmas": r"christmas|xmas|stocking (?:stuffer|filler)s?",
+    "hanukkah": r"hanukkah|chanukah",
+    "valentine's day": r"valentine'?s?(?: day)?",
+    "mother's day": r"mother'?s day",
+    "father's day": r"father'?s day",
+    "easter": r"easter",
+    "halloween": r"halloween",
+    "thanksgiving": r"thanksgiving",
+    "eid": r"eid",
+    "ramadan": r"ramadan",
+    "diwali": r"diwali",
+    "new year": r"new year'?s?",
+    "anniversary": r"anniversar(?:y|ies)",
+    "birthday": r"birthdays?",
+    "wedding": r"weddings?|bridal|brides?|bridesmaids?",
+    "graduation": r"graduations?",
+    "baby shower": r"baby shower",
+    "gift wording": r"gifts?",
+}
+NO_EVIDENCE_WORDS = {"", "0", "none", "null", "unknown", "no data", "n/a", "na", "no", "?"}
 
 # Function words only. Recipient words such as "her", "him" or "mom" stay meaningful.
 STOPWORDS = {
@@ -249,10 +284,11 @@ def check_title(title, rep):
     gift_phrases = len(re.findall(r"\bgifts?\s+for\b", stripped.lower()))
     if gift_phrases > 1:
         rep.warn("title", f"{gift_phrases} 'gift for ...' phrases. Keep a recipient or occasion in the "
-                          "title only if it is essential to the item; use tags for the rest.")
+                          "title only if it is essential to the item; move the rest to the tags, "
+                          "do not drop them from the listing.")
     elif gift_phrases == 1:
         rep.info("title", "Contains a 'gift for ...' phrase. Keep it only if it is essential to what "
-                          "the item is.")
+                          "the item is. If it comes out of the title, keep it in the tags.")
 
     if stripped.count("|") >= 2:
         rep.info("title", "Several '|' separators make the title read like a keyword list.")
@@ -309,9 +345,11 @@ def check_tags(tags, attributes, rep):
     for tag in names:
         for s in stem_sets[tag]:
             usage[s] += 1
-    overused = sorted(((c, w) for w, c in usage.items() if c >= TAG_WORD_REUSE_WARN), reverse=True)
+    overused = sorted(((c, w) for w, c in usage.items() if c >= TAG_WORD_REUSE_NOTE), reverse=True)
     for c, w in overused:
-        rep.warn("tags", f"'{w}' appears in {c} tags. Vary the tags to reach more searches.")
+        rep.info("tags", f"'{w}' appears in {c} tags. That is fine when each phrase is a separate "
+                         "search with its own demand. Replace only reworded copies of one phrase, "
+                         "and never with a phrase nobody searches.")
 
     attr_sets = {squash(str(a)): frozenset(stems_of(str(a))) for a in (attributes or []) if squash(str(a))}
     for tag in names:
@@ -406,6 +444,78 @@ def check_protected_terms(protected_terms, title, tags, attributes, rep):
                                   + ", ".join(missing) + ". Keep it in the title, tags or attributes.")
 
 
+def occasion_keys(text):
+    """Which occasion, holiday or gift wording a piece of text contains."""
+    low = (text or "").lower().replace("\u2019", "'")
+    low = re.sub(r"\bmothers day\b", "mother's day", low)
+    low = re.sub(r"\bfathers day\b", "father's day", low)
+    return {key for key, pattern in OCCASION_TERMS.items()
+            if re.search(r"(?<![a-z])(?:" + pattern + r")(?![a-z])", low)}
+
+
+def check_tag_demand(tags, tag_demand, rep):
+    """Every tag should come with evidence that buyers search it."""
+    if not tags:
+        return
+    if tag_demand is None:
+        rep.info("tags", "No tag_demand given, so evidence of search demand was not checked. Give each "
+                         "tag's estimated searches or its source (shop search term, Etsy suggestion).")
+        return
+    if not isinstance(tag_demand, dict):
+        rep.warn("tags", "tag_demand should map each tag to its evidence of demand.")
+        return
+    evidence = {squash(str(k)).lower(): v for k, v in tag_demand.items()}
+    missing = []
+    for tag in tags:
+        value = evidence.get(tag.lower())
+        if value is None or value is False:
+            missing.append(tag)
+        elif isinstance(value, (int, float)) and value <= 0:
+            missing.append(tag)
+        elif isinstance(value, str) and value.strip().lower() in NO_EVIDENCE_WORDS:
+            missing.append(tag)
+    rep.facts["tags_with_evidence"] = len(tags) - len(missing)
+    if missing:
+        rep.warn("tags", "No evidence that buyers search: " + ", ".join(missing) + ". A tag can only "
+                         "match a search someone types. Replace each with an accurate phrase that has "
+                         "evidence (sharing a phrase with another listing is fine), or leave the slot "
+                         "open and tell the seller. Do not keep a phrase just because it is unique.")
+
+
+def check_occasion_wording(title, tags, description, attributes, previous, rep):
+    """Occasion, holiday and gift wording belongs in tags and descriptions; titles only if essential."""
+    in_title = sorted(occasion_keys(title) - {"gift wording"})
+    if in_title:
+        rep.info("title", "Title names an occasion or holiday (" + ", ".join(in_title) + "). Etsy: keep "
+                          "it in the title only if it is essential to what the item is. If it comes "
+                          "out, move it to the tags or the description; do not drop it from the listing.")
+    if not isinstance(previous, dict):
+        return
+    prev_tags = ", ".join(parse_tags(previous.get("tags")))
+    prev_desc = previous.get("description") or ""
+    prev_all = " . ".join([previous.get("title") or "", prev_tags, prev_desc])
+    new_tags = ", ".join(tags)
+    new_all = " . ".join([title or "", new_tags, description or "",
+                          ", ".join(str(a) for a in (attributes or []))])
+
+    gone_everywhere = occasion_keys(prev_all) - occasion_keys(new_all)
+    if gone_everywhere:
+        rep.warn("occasion", "Was in the listing before and is gone from the draft: "
+                 + ", ".join(sorted(gone_everywhere)) + ". Etsy's guidance takes occasion and gift "
+                 "wording out of titles only, and recommends it in tags and descriptions for items "
+                 "people buy as gifts. Restore it unless it is inaccurate for the item or the seller "
+                 "asked for the removal in this conversation.")
+    gone_from_tags = (occasion_keys(prev_tags) - occasion_keys(new_tags)) - gone_everywhere
+    if gone_from_tags:
+        rep.warn("occasion", "Dropped from the tags: " + ", ".join(sorted(gone_from_tags)) + ". Tags are "
+                 "the main match for occasion and gift searches. Keep an occasion tag unless one with "
+                 "better evidence took its place.")
+    gone_from_desc = (occasion_keys(prev_desc) - occasion_keys(description or "")) - gone_everywhere
+    if gone_from_desc:
+        rep.info("occasion", "No longer mentioned in the description: " + ", ".join(sorted(gone_from_desc))
+                 + ". Etsy advises saying why an item makes a good gift and for whom.")
+
+
 def check_watchlists(fields, extra_watchlist, rep):
     brands = BRAND_WATCHLIST + [str(t).lower() for t in (extra_watchlist or [])]
     for name, text in fields.items():
@@ -443,6 +553,8 @@ def run_checks(draft):
 
     check_title(title, rep)
     check_tags(tags, attributes, rep)
+    check_tag_demand(tags, draft.get("tag_demand"), rep)
+    check_occasion_wording(title, tags, description, attributes, draft.get("previous"), rep)
     check_description(description, title, tags, protected, bool(draft.get("ai_edited_images")), rep)
     check_alt_texts(alt_texts, rep)
     check_protected_terms(protected, title, tags, attributes, rep)
@@ -467,6 +579,8 @@ def render_text(rep):
         lines.append(f"Title: {f['title_chars']}/{TITLE_MAX_CHARS} characters, {f['title_words']} words")
         lines.append(f"  First {GOOGLE_TITLE_PREVIEW} characters (what shoppers and Google see): {f['title_preview']}")
     lines.append(f"Tags: {f.get('tag_count', 0)}/{TAG_MAX_COUNT}")
+    if "tags_with_evidence" in f:
+        lines.append(f"  Tags with evidence of demand: {f['tags_with_evidence']}/{f.get('tag_count', 0)}")
     if "description_chars" in f:
         lines.append(f"Description: {f['description_chars']} characters")
         lines.append(f"  Opening {SNIPPET_PREVIEW} characters: {f['description_opening']}")

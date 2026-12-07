@@ -10,7 +10,23 @@ keywords with real data, rewrite every field that affects ranking, check it agai
 apply the change when the seller approves.
 
 Facts in this skill were verified against Etsy's own Seller Handbook, Help Center and policy pages on
-**2026-12-06**. Etsy changes rules several times a year, so Step 0 checks for anything newer.
+**2026-12-06** (keyword, occasion and holiday rules re-checked 2026-12-07). Etsy changes rules several
+times a year, so Step 0 checks for anything newer.
+
+## Where the rules come from
+
+Every SEO rule in this skill comes from Etsy's published guidance or from the research cited in the
+reference files. Keep it that way while running it:
+
+- Follow what the seller asks for in the current conversation, and say in the result that it was the
+  seller's choice.
+- Do not turn something remembered from another conversation, a saved note or an old log entry into an
+  SEO rule. If such a note seems to bear on keywords or wording, say what it is and ask before acting
+  on it, and never stretch it beyond what it says. "Does not sell holiday products" is about which
+  products to list; it is not a reason to delete occasion or gift phrases from tags or descriptions.
+  "Each listing targets its own keyword" is not a reason to use a phrase nobody searches.
+- When a rule here and a remembered habit disagree, the rule here wins unless the seller says otherwise
+  now.
 
 ## How Etsy ranking works (the model to keep in mind)
 
@@ -44,8 +60,8 @@ Full detail with sources and evidence labels: `references/ranking-factors.md`.
 
 ## Step 0: Set up (every run)
 
-1. Read `references/shop-profile.md`. It holds the owner's shop, product type, output preferences and
-   apply mode. If the request is clearly about a different shop, ignore its shop-specific lines.
+1. Read `references/shop-profile.md`. It holds the shop's details, product type, the seller's own stated
+   choices and the apply mode. Where it is blank, read the facts from the shop's data.
 2. Check freshness (free): call the Etsy data connector's `get_etsy_updates` with `since` = the
    verification date above, for kinds `search`, `listing_rules` and `policies`. If something newer
    affects this task, follow the newer rule and tell the seller in one line. Call `get_listing_rules`
@@ -115,10 +131,15 @@ Follow `references/keyword-research.md`. In short:
 2. List the **protected terms**: search terms that already bring visits or orders to this listing.
 3. Expand two or three seeds with `get_related_keywords`, then compare all candidates in one
    `get_keyword_metrics` call (up to 50 keywords).
-4. Keep only phrases that accurately describe this exact item. Among those, prefer specific multi-word
-   phrases with real demand and beatable competition over broad head terms.
+4. Keep only phrases that accurately describe this exact item **and have evidence that buyers search
+   them**: they bring visits in the shop's own search terms, show search volume in the keyword tool, or
+   Etsy's search bar suggests them. "No data" is not evidence. Among the phrases that pass, prefer
+   specific multi-word phrases with real demand and beatable competition over broad head terms.
 5. For a seasonal item check `get_keyword_history`; for the main phrase, optionally check who wins it
    with `get_keyword_top_results` (costly, use once).
+6. Similar listings in one shop may share keywords. Etsy's guidance asks for varied tags within a
+   listing and says nothing against sharing them across listings. Never swap a phrase buyers search for
+   one they do not in order to make a listing's tags different from another listing's.
 
 Third-party search volumes are estimates. Use them to compare phrases with each other, never as exact
 counts. The shop's own search terms outrank any estimate.
@@ -129,18 +150,28 @@ Follow `references/listing-fields.md` for the rules, formulas and examples. The 
 
 - **Title.** Name the item once, lead with the traits that best describe it (colour, material, size, the
   key differentiator), fewer than 15 words, at most 140 characters. Leave out subjective words
-  ("perfect", "beautiful"), repeated words, price, shipping and sale terms; include an occasion or
-  recipient only when it is essential to what the item is. Word position does not change Etsy ranking,
-  but the first 50-60 characters are what shoppers and Google see.
-- **Tags.** All 13, each at most 20 characters, multi-word natural phrases a person would type. Spread
-  them over what it is, how it is made, who it is for, occasion, style and use. Do not spend a tag on an
-  exact category or attribute value, a plural, a misspelling, or a near-copy of another tag. Never use a
-  brand or character name the seller has no licence for.
+  ("perfect", "beautiful"), repeated words, price, shipping and sale terms; include a holiday, occasion
+  or recipient only when it is essential to what the item is (Etsy's examples: "birthday candle",
+  "Halloween costume"). A holiday or gift phrase taken out of a title moves to the tags or the
+  description; it is not dropped from the listing. Word position does not change Etsy ranking, but the
+  first 50-60 characters are what shoppers and Google see.
+- **Tags.** All 13, each at most 20 characters, multi-word natural phrases a person would type, each
+  with evidence of demand. Spread them over what it is, how it is made, who it is for, shopping
+  occasions, style and use. Occasion and gift-recipient phrases ("first anniversary", "gifts for her",
+  "stocking stuffer") are tag types Etsy recommends, so keep or add them for items people buy as gifts.
+  Do not spend a tag on an exact category or attribute value, a plural, a misspelling, or a reworded
+  copy of another tag. The product noun may repeat across tags when each phrase is searched in its own
+  right. Never invent a phrase to avoid a repeated word or to differ from another listing, and never
+  use a brand or character name the seller has no licence for.
 - **Category and attributes.** The most specific category that is true, and every attribute that applies,
-  even broad ones. Use `get_etsy_reference` (`category_properties`) to see what the category offers.
+  even broad ones. The exception is the occasion and holiday attributes: set them only when the item is
+  made for that occasion (a Christmas ornament), not when it merely makes a good gift for it. Use
+  `get_etsy_reference` (`category_properties`) to see what the category offers.
 - **Description.** Open with one or two plain sentences that say what the item is, using the main phrases
   naturally. Then the facts a buyer needs: sizes, materials, how to order or personalise, care, what is
-  included, processing and delivery. Do not copy the title or list keywords. Add required disclosures.
+  included, processing and delivery. Say who it suits and which occasions it is given for; Etsy advises
+  describing why an item makes a good gift. Keep existing occasion wording unless it is inaccurate. Do
+  not copy the title or list keywords. Add required disclosures.
 - **Photo alt text.** One accurate sentence per image (at most 500 characters) naming colour, material
   and what is shown. It helps Google and screen-reader users.
 - **Photos, video, price, shipping, returns.** Review and report gaps; do not create images and do not
@@ -157,8 +188,9 @@ would break a rule, and say why in one line.
 
 ### Step 6: Validate with the checker
 
-Save the draft as JSON and run the bundled checker. It catches the mechanical mistakes that are easy to
-miss by eye (a 21-character tag, a repeated word, a lost protected term).
+Save the draft as JSON and run the bundled checker. It catches the mistakes that are easy to miss by
+eye: a 21-character tag, a repeated word, a lost protected term, a tag with no evidence of demand, or
+occasion wording that was in the listing before and has vanished from the draft.
 
 ```bash
 python scripts/check_listing.py draft.json
@@ -170,15 +202,19 @@ python scripts/check_listing.py draft.json
   "tags": ["...", "..."],
   "description": "...",
   "alt_texts": ["...", "..."],
-  "attributes": ["Gold", "Stainless steel", "Birthday"],
+  "attributes": ["Gold", "Stainless steel"],
   "protected_terms": ["name necklace", "gift for mom"],
+  "tag_demand": {"name necklace": 122654, "gift for mom": "shop search term"},
+  "previous": {"title": "...", "tags": ["..."], "description": "..."},
   "ai_edited_images": false
 }
 ```
 
-Only `title`, `tags` and `description` are required. Fix every ERROR. Read each WARN and either fix it
-or keep it for a reason you can state. Re-run until clean. If the script cannot run, apply the same
-checks by hand from `references/listing-fields.md`.
+Only `title`, `tags` and `description` are required, but always give `tag_demand` (each tag's estimated
+monthly searches, or the words "shop search term" or "etsy suggestion") and, for an existing listing,
+`previous` (the listing as it was). Fix every ERROR. Read each WARN and either fix it or keep it for a
+reason you can state. Re-run until clean. If the script cannot run, apply the same checks by hand from
+`references/listing-fields.md`.
 
 ### Step 7: Present the result
 
@@ -195,6 +231,9 @@ Lead with the copy, because that is what the seller came for. Use this shape unl
 **Description**
 <description>
 
+**Tag evidence**
+<one line: each new or changed tag with its estimated monthly searches, or "shop search term" / "Etsy suggestion">
+
 **Why this should rank better**
 <2-4 short lines: the diagnosis, the main changes, the terms kept because they already bring visits>
 
@@ -203,8 +242,10 @@ Lead with the copy, because that is what the seller came for. Use this shape unl
 ```
 
 Add **Attributes** (category and values to set) and **Alt text** blocks when they changed. For an
-existing listing, show the current title and tags beside the new ones when the change is large. Keep
-commentary short; do not explain SEO theory unless asked.
+existing listing, show the current title and tags beside the new ones when the change is large, and
+name anything removed and why, so nothing disappears without the seller seeing it. If fewer than 13
+accurate phrases with evidence of demand can be found, say how many slots are open instead of filling
+them with guesses. Keep commentary short; do not explain SEO theory unless asked.
 
 ### Step 8: Apply, verify, and set the review
 
@@ -260,6 +301,12 @@ the alternative.
 
 - Renewing listings to chase the recency boost. Etsy calls it ineffective, and each renewal costs $0.20.
 - Stuffing titles, repeating tags, or pasting keyword lists into descriptions.
+- Adding a tag with no evidence that buyers search it, whether to fill a slot, to avoid repeating a word,
+  or to make one listing's tags different from another's.
+- Deleting occasion, holiday or gift phrases from tags or descriptions as an SEO step. Etsy's guidance
+  takes them out of titles only, and recommends them as tags for items people buy as gifts. Remove one
+  only when it is inaccurate for the item, or when the seller asks for it in the current conversation.
+- Applying a remembered note or an earlier conversation as an SEO rule without the seller confirming it now.
 - Using brand, character, celebrity or "dupe / inspired by" terms without a licence.
 - Describing a material, origin or maker in a way that is not true, or hiding AI use.
 - Writing or soliciting reviews, or offering anything in exchange for them.

@@ -44,7 +44,11 @@ Center and Open API; re-check any exact number with `get_listing_rules` (free).
 - Add the top descriptors for the category, usually colour, material and size, plus what makes this
   item different.
 - Consider using fewer than 15 words.
-- Include a holiday, occasion or recipient only if it is essential to what the item is.
+- Include a holiday, occasion or recipient only if it is essential to what the item is (Etsy's
+  examples: "birthday candle", "Halloween costume"). Avoid repeating gifting phrases.
+- Move those other details to tags, descriptions and attributes. This is a rule about titles only.
+  Etsy does not say to remove occasion or gift wording from tags or descriptions, and it does not claim
+  that shortening a title raises ranking; the stated benefit is a title buyers can read.
 - Move subjective words ("perfect", "beautiful") to the description or tags.
 - Try not to repeat words.
 - Leave out price, shipping and sale information; Etsy badges those itself.
@@ -95,7 +99,9 @@ anything.
 - Use all 13.
 - Use multi-word phrases in natural language. "If you can't imagine someone typing a phrase into Google,
   it shouldn't be in your tags."
-- Vary them to cover what the product is, how it is made, and who it is for.
+- Vary them. Etsy's tag types: descriptive, materials and techniques, who it is for ("gifts for
+  boyfriend", "teacher gift"), shopping occasions ("first anniversary", "christening gifts", "stocking
+  stuffers", "bachelorette party"), solutions, style and size.
 - It is better to use several phrases than to load tags with single words.
 - Do not repeat a category or attribute as its own tag. An attribute word inside a longer phrase is fine
   ("faux fur accent rug").
@@ -104,18 +110,55 @@ anything.
 - Do not add plurals or deliberate misspellings.
 - Add regional phrases that differ in wording, not spelling.
 - Use the shop language only.
-- Prefer specific long-tail phrases ("canvas tote bag") to broad ones ("tote bag"); they often convert better.
+- Target long-tail phrases ("canvas tote bag" over "tote bag"). Etsy describes them as searched less
+  often but converting better. Searched less often is not the same as never searched.
+
+**Every tag needs evidence that buyers search it.** A tag can only match a search someone types. Accept
+a phrase when at least one of these is true:
+
+- it brings visits in the shop's own search terms;
+- the keyword tool shows search volume for it;
+- Etsy's search bar suggests the exact phrase, or Etsy's Marketplace Insights lists it.
+
+A phrase with no data is unknown, not proven. Check it in Etsy's search bar, or leave it out. Never make
+up a phrase to avoid repeating a word, to fill a slot, or to be different from another listing.
+
+**Repeated words.** Etsy asks for tags that are "as unique as possible" within a listing, meaning no
+reworded copies of the same phrase. It does not forbid a word appearing in several tags. In many
+categories every strong phrase contains the product noun ("custom name necklace", "gold name necklace",
+"dainty name necklace" are three different searches). Keep them when each has its own demand.
+
+**Tags across similar listings.** Etsy's published guidance says nothing about similar listings needing
+different tags, and nothing against sharing them. Two listings that both fit "name necklace" can both
+use it. Where several phrases with demand fit, different listings can lead with different ones so the
+shop covers more searches, but never by giving up a stronger phrase for a weaker or unsearched one.
+
+**Occasion, holiday and gift wording: where each goes**
+
+| Field | Etsy's rule | Source |
+|---|---|---|
+| Title | Only if essential to what the item is ("birthday candle", "Halloween costume"). No repeated gifting phrases | Title guidance |
+| Tags | Shopping-occasion and who-it-is-for phrases are recommended tag types. For the holidays Etsy advises adding seasonal tags and gift-recipient tags ("gifts for her", "gifts for dads") | Keywords 101; holiday keywords guide |
+| Attributes | Occasion and holiday attributes only when the item is made for that occasion. A Christmas tree necklace gets the Christmas attribute; a gold necklace that makes a good Christmas gift does not | Keywords 101; holiday keywords guide |
+| Description | Say why the item makes a good gift and for whom | Holiday keywords guide |
+
+So for an everyday item that people buy as a gift, occasion and gift phrases belong in the tags and the
+description. Do not delete them there. Remove one only when it is inaccurate for the item, when the
+shop's stats show it brings no views and a phrase with better evidence can take the slot, or when the
+seller asks for it in the current conversation.
 
 **A 13-slot plan** (adjust the split to the item)
 
-| Slots | Purpose | Example for a name necklace |
+| Slots | Purpose | Example for a custom name necklace |
 |---|---|---|
-| 3-4 | What it is, in the ways buyers say it | name necklace, custom name jewelry, script name pendant |
-| 2-3 | Style or aesthetic | dainty necklace, minimalist jewelry |
-| 2-3 | Who it is for | gift for mom, new mom keepsake |
-| 2 | Occasion | bridesmaid proposal, birthday present her |
-| 1-2 | Use, material or technique not already in attributes | gold nameplate, everyday layering |
-| 1 | Seasonal, rotated through the year | christmas for wife |
+| 4-6 | What it is, in the ways buyers say it | name necklace, custom name necklace, gold name necklace, nameplate necklace, name jewelry |
+| 1-2 | Style or look | dainty name necklace, script name necklace |
+| 2-3 | Who it is for | mom name necklace, gift for mom, gift for her |
+| 1-2 | Shopping occasion | bridesmaid necklace, personalized gift |
+| 1 | Seasonal, rotated through the year | christmas gift mom, then valentines gift, then mothers day gift |
+
+Each example phrase showed search volume in a keyword tool in December 2026. They show the structure;
+they are not a list to copy. Check demand for the actual item every time.
 
 **Fitting 20 characters.** When a strong phrase is too long, split it into two overlapping tags
 ("personalized name necklace" becomes "personalized name" and "name necklace"). The listing can still
@@ -129,20 +172,26 @@ which lowers conversion and with it ranking.
 **Checklist**
 
 - [ ] 13 tags, each 20 characters or fewer, allowed characters only
-- [ ] No exact duplicates, no plural or reordered copies
+- [ ] Every tag has evidence that buyers search it
+- [ ] No exact duplicates, no plural, reordered or reworded copies
 - [ ] At most a couple of single-word tags, ideally none
 - [ ] No tag that only repeats a category or attribute value
-- [ ] No one word carrying more than four or five tags
 - [ ] No brand, character, celebrity or "dupe" terms
 - [ ] Protected terms kept
+- [ ] Occasion and gift phrases that were in the tags are still there, or replaced by ones with better evidence
 - [ ] One seasonal slot planned ahead of the season
+- [ ] If fewer than 13 phrases pass, the open slots are reported, not filled with guesses
 
 ## 4. Category and attributes
 
 - Choose the **most specific category that is true**. The category path itself matches searches.
 - Fill **every attribute that applies**, even broad ones (Etsy's example: add "pink" for magenta yarn).
-  Common ones: primary and secondary colour, material, occasion, holiday, style, size or dimensions,
-  plus category-specific ones (for necklaces, chain style and length; for rings, size and gemstone).
+  Common ones: primary and secondary colour, material, style, size or dimensions, plus
+  category-specific ones (for necklaces, chain style and length; for rings, size and gemstone).
+- **Occasion and holiday attributes are the exception.** Etsy: use them for listings "made for that
+  occasion". A Christmas tree necklace takes the Christmas attribute; a gold statement necklace that
+  makes a good Christmas gift does not. For giftable everyday items, use occasion tags instead. Etsy
+  also advises against changing a holiday attribute once selected.
 - Attributes act like tags and feed filters, so an empty attribute is a lost search and a lost filter.
 - Use `browse_categories` to find the category ID and `get_etsy_reference` with
   `kind: "category_properties"` to list its attributes and allowed values, then read the listing's
@@ -301,8 +350,16 @@ tags, plurals, a tag that repeats the category.
 **After**
 
 - Title: `Custom Name Necklace, 18k Gold Plated Stainless Steel, 16 to 20 Inch Chain`
-- Tags: `name necklace, custom name jewelry, personalized gift, gold nameplate, dainty necklace, minimalist jewelry, gift for mom, bridesmaid proposal, birthday present her, everyday layering, script name pendant, new mom keepsake, christmas for wife`
-- Description opening: `A dainty personalised necklace with the name of your choice in flowing script, made to order in 18k gold plated stainless steel. A keepsake for a new mom, a bridesmaid or yourself.`
-- Attributes: primary colour gold, material stainless steel, chain style and length, occasion, recipient.
+- Tags: `name necklace, custom name necklace, gold name necklace, nameplate necklace, name jewelry, dainty name necklace, script name necklace, mom name necklace, gift for mom, gift for her, bridesmaid necklace, personalized gift, christmas gift mom`
+- Description opening: `A dainty personalised necklace with the name of your choice in flowing script, made to order in 18k gold plated stainless steel. A keepsake for a new mom or a bridesmaid, and a personal Christmas gift for her.`
+- Attributes: primary colour gold, material stainless steel, chain style and length. No occasion or
+  holiday attribute, because the necklace is not made for one occasion.
 
-The "after" passes `scripts/check_listing.py` with no errors.
+What happened to the gift and Christmas wording: it left the title, as Etsy's title guidance asks, and
+went into the tags and the description. Nothing was dropped from the listing.
+
+Why "necklace" appears in eight tags: each of those phrases is a separate search with its own demand.
+Every tag showed search volume in a keyword tool in December 2026; none was invented to avoid a
+repeated word.
+
+The "after" passes `scripts/check_listing.py` with no errors and no warnings.
