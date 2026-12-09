@@ -140,13 +140,20 @@ At 30 days (offer to schedule the check if a scheduling tool is available):
 1. Read the same numbers for the 30 days since the change.
 2. Compare with the baseline and, for seasonal items, with the same weeks last year.
 3. Look at which new search terms appeared and which old ones disappeared.
-4. Decide:
+4. Check ranking for the target keywords if the seller can (Alura's Search Rankings in its app, or a
+   signed-out Etsy search, since results are personalised). Alura's benchmark after 30 days: 6-8 of the
+   target keywords on pages 1-2, with long-tail phrases ranking better than broad ones.
+5. Decide:
    - visits and orders up: keep; apply the same pattern to similar listings;
    - visits up, orders flat: matching improved, so work on photos and offer next;
    - visits down and protected terms lost: restore those terms, or `revert_my_change`;
+   - a tag not on pages 1-2 after about 30 days: keep it if Shop Manager shows it brings traffic or
+     sales; otherwise replace it with the next phrase from the keyword ranking;
    - no clear change: leave it; small samples need longer.
 
-Do not stack new edits on the same fields during the 30 days.
+Alura's adjustment rules, which match this skill's: change 2-3 tags at a time, wait at least 30 days
+before the next change, check the listing's search terms before removing any tag, and leave listings
+that already sell well alone. Do not stack new edits on the same fields during the 30 days.
 
 ## 7. Sources
 
@@ -154,3 +161,4 @@ Do not stack new edits on the same fields during the 30 days.
 - How Etsy Search Works: https://www.etsy.com/seller-handbook/article/375461474487
 - How Etsy's Offsite Ads Work: https://help.etsy.com/hc/en-us/articles/360000338367
 - Optimize a listing (Alura guide): https://docs.alura.io/guides/optimize-a-listing
+- The Ultimate Guide to Etsy Keyword Research with Alura (tracking and adjustment): https://help.alura.io/en/articles/8651396-the-ultimate-guide-to-etsy-keyword-research-with-alura

@@ -117,7 +117,7 @@ anything.
 a phrase when at least one of these is true:
 
 - it brings visits in the shop's own search terms;
-- the keyword tool shows search volume for it;
+- Alura (or another keyword tool) shows Etsy search volume for it;
 - Etsy's search bar suggests the exact phrase, or Etsy's Marketplace Insights lists it.
 
 A phrase with no data is unknown, not proven. Check it in Etsy's search bar, or leave it out. Never make
@@ -147,18 +147,30 @@ description. Do not delete them there. Remove one only when it is inaccurate for
 shop's stats show it brings no views and a phrase with better evidence can take the slot, or when the
 seller asks for it in the current conversation.
 
-**A 13-slot plan** (adjust the split to the item)
+**The 4-6-3 formula** (Alura's guide; adjust the split to the item)
 
-| Slots | Purpose | Example for a custom name necklace |
-|---|---|---|
-| 4-6 | What it is, in the ways buyers say it | name necklace, custom name necklace, gold name necklace, nameplate necklace, name jewelry |
-| 1-2 | Style or look | dainty name necklace, script name necklace |
-| 2-3 | Who it is for | mom name necklace, gift for mom, gift for her |
-| 1-2 | Shopping occasion | bridesmaid necklace, personalized gift |
-| 1 | Seasonal, rotated through the year | christmas gift mom, then valentines gift, then mothers day gift |
+| Slots | Group | What goes there | Example for a script name necklace |
+|---|---|---|---|
+| 4 | Core | Phrases that define the product and match the most obvious searches | gold nameplate, nameplate necklace, name chain necklace, custom nameplate |
+| 6 | Long-tail | Specific phrases for material, size, colour, style, recipient or occasion | dainty nameplate, script nameplate, script name pendant, mom nameplate, gold script necklace, bridesmaid nameplate |
+| 3 | Exploratory | Trend-driven, seasonal or niche phrases, even when their Score or competition is only moderate | mom name necklace, tiny name necklace, christmas gift mom |
 
-Each example phrase showed search volume in a keyword tool in December 2026. They show the structure;
-they are not a list to copy. Check demand for the actual item every time.
+Fill each group from the target filter in `keyword-research.md`: tier 1 first, then tier 2, then
+tier 3, highest Etsy volume first within a tier. Exploratory slots are where a tier 3 phrase or a
+seasonal phrase belongs. Every slot still needs evidence of demand. Rotate the seasonal one through the
+year (christmas gift mom, then valentines gift, then mothers day gift).
+
+The example phrases come from Alura data pulled in December 2026 (section 11 shows the numbers). They
+show the structure; they are not a list to copy.
+
+**Hard constraints before publishing** (Alura's checklist, matching Etsy's rules): every tag 20
+characters or fewer including spaces; no tag that repeats a category or attribute already set; no
+trademarked terms or brand names; all 13 slots used. List the strongest tags first; Alura notes that
+order may help slightly, though Etsy has not confirmed it.
+
+**Phrases over 20 characters.** Many of the best long-tail phrases are too long for a tag ("dainty custom
+name necklace", 27 characters). Put the best of them in the title and the first sentence of the
+description, as Alura's guide advises, and cover their words across shorter tags.
 
 **Fitting 20 characters.** When a strong phrase is too long, split it into two overlapping tags
 ("personalized name necklace" becomes "personalized name" and "name necklace"). The listing can still
@@ -337,7 +349,8 @@ Visibility page in Shop Manager shows Etsy's own view.
 
 ## 11. Worked example
 
-Item: a personalised name necklace, 18k gold plated stainless steel, chain 16 to 20 inches.
+Item: a personalised name necklace with the name in script, 18k gold plated stainless steel, chain 16 to
+20 inches.
 
 **Before**
 
@@ -347,19 +360,48 @@ Item: a personalised name necklace, 18k gold plated stainless steel, chain 16 to
 Problems: the noun repeated five times, subjective and shipping words, 20 words, only 9 tags, single-word
 tags, plurals, a tag that repeats the category.
 
+**Research** (Alura connector, 2026-12-08). Related keywords for four seeds, plus one metrics call for
+short versions of the long phrases, ranked with `scripts/rank_keywords.py`. The connector gives no KD
+or Score, so competition level stood in for KD and Score was not checked; the seller could paste Alura
+app figures to apply the exact filter.
+
+| Phrase | Chars | Etsy/mo | Competition | 3m | 1y | Tier | Used in |
+|---|---|---|---|---|---|---|---|
+| dainty custom name necklace | 27 | 162,750 | low | +35% | +123% | 1 | title, description |
+| gold nameplate | 14 | 149,358 | low | +29% | +86% | 1 | tag (core) |
+| custom name chain necklace | 26 | 116,000 | low | -6% | +64% | 1 | title words, description |
+| dainty nameplate | 16 | 47,721 | low | +12% | +1% | 1 | tag (long-tail) |
+| mom nameplate | 13 | 44,792 | low | +139% | +144% | 1 | tag (long-tail); trend data from Feb 2026 |
+| script nameplate | 16 | 30,825 | very low | +4% | +116% | 1 | tag (long-tail) |
+| script name pendant | 19 | 25,642 | low | +63% | +333% | 1 | tag (long-tail) |
+| nameplate necklace | 18 | 116,721 | low | -35% | -45% | 2 | tag (core) |
+| name chain necklace | 19 | 111,754 | low | -34% | -76% | 2 | tag (core) |
+| custom nameplate | 16 | 49,225 | low | -32% | -52% | 2 | tag (core) |
+| gold script necklace | 20 | 39,142 | low | -65% | -69% | 2 | tag (long-tail) |
+| tiny name necklace | 18 | 15,983 | low | -25% | -50% | 2 | tag (exploratory) |
+| bridesmaid nameplate | 20 | 4,004 | very low | -21% | -49% | 2 | tag (long-tail, occasion) |
+| mom name necklace | 17 | 184,342 | moderate | -53% | -79% | 3 | tag (exploratory, recipient) |
+| christmas gift mom | 18 | 513,754 | very high | -44% | -37% | 3 | tag (exploratory, seasonal) |
+
+Dropped by the relevance gate before ranking: phrases naming diamond, 14k, solid or real gold, sterling
+silver, birthstone, bar or kids, none of which describe this item.
+
 **After**
 
-- Title: `Custom Name Necklace, 18k Gold Plated Stainless Steel, 16 to 20 Inch Chain`
-- Tags: `name necklace, custom name necklace, gold name necklace, nameplate necklace, name jewelry, dainty name necklace, script name necklace, mom name necklace, gift for mom, gift for her, bridesmaid necklace, personalized gift, christmas gift mom`
-- Description opening: `A dainty personalised necklace with the name of your choice in flowing script, made to order in 18k gold plated stainless steel. A keepsake for a new mom or a bridesmaid, and a personal Christmas gift for her.`
+- Title: `Dainty Custom Name Necklace, Script Nameplate Chain, 18k Gold Plated Steel`
+- Tags: `gold nameplate, nameplate necklace, name chain necklace, custom nameplate, dainty nameplate, script nameplate, script name pendant, mom nameplate, gold script necklace, bridesmaid nameplate, mom name necklace, tiny name necklace, christmas gift mom`
+- Description opening: `A dainty custom name necklace with the name of your choice in flowing script, made to order as an 18k gold plated stainless steel nameplate on a fine chain. A keepsake for a new mom or a bridesmaid, and a personal Christmas gift for her.`
 - Attributes: primary colour gold, material stainless steel, chain style and length. No occasion or
   holiday attribute, because the necklace is not made for one occasion.
+
+How the filter shaped it: every tier 1 phrase that fits 20 characters became a tag; the three tier 1
+phrases that are too long went into the title and the opening sentence. Tier 2 filled the rest of the
+core and long-tail slots, and tier 3 supplied only the exploratory slots.
 
 What happened to the gift and Christmas wording: it left the title, as Etsy's title guidance asks, and
 went into the tags and the description. Nothing was dropped from the listing.
 
-Why "necklace" appears in eight tags: each of those phrases is a separate search with its own demand.
-Every tag showed search volume in a keyword tool in December 2026; none was invented to avoid a
-repeated word.
+Why "nameplate" appears in seven tags: each of those phrases is a separate search with its own demand;
+none was invented to avoid a repeated word.
 
 The "after" passes `scripts/check_listing.py` with no errors and no warnings.

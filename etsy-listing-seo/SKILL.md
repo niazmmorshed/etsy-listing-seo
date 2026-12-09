@@ -1,6 +1,6 @@
 ---
 name: etsy-listing-seo
-description: Complete Etsy SEO workflow that audits, keyword-researches, rewrites and (with approval) applies changes to Etsy listings so they rank in Etsy search and get picked up by Google and AI shopping. Use this whenever the user mentions Etsy in any SEO, listing or ranking context - "run SEO on my listing", "optimize my Etsy listing", "fix my title/tags", "write an Etsy listing" from a product photo or specs, Etsy keyword or tag ideas, an Etsy shop audit, "why did my Etsy views or sales drop", "why am I not ranking", Etsy Ads decisions, or preparing a new Etsy product. Also use it when the user pastes an Etsy listing link or ID, or supplies a product image and specs for Etsy, even if they never say "SEO". Covers titles, all 13 tags, category and attributes, descriptions, photo alt text, photo/video/shipping/price checks, policy compliance (Creativity Standards, AI and image rules, trademarks), validation with a bundled checker, and a 30-day review.
+description: Complete Etsy SEO workflow that audits, keyword-researches, rewrites and (with approval) applies changes to Etsy listings so they rank in Etsy search and get picked up by Google and AI shopping. Use this whenever the user mentions Etsy in any SEO, listing or ranking context - "run SEO on my listing", "optimize my Etsy listing", "fix my title/tags", "write an Etsy listing" from a product photo or specs, Etsy keyword or tag ideas, an Etsy shop audit, "why did my Etsy views or sales drop", "why am I not ranking", or preparing a new Etsy product. Also use it when the user pastes an Etsy listing link or ID, supplies a product image and specs for Etsy, or asks for Etsy keyword research with Alura, even if they never say "SEO". Covers Alura keyword research with a KD/Score/trend filter, titles, all 13 tags, category and attributes, descriptions, photo alt text, photo, shipping and price checks, policy compliance (Creativity Standards, AI and image rules, trademarks), bundled checkers, and a 30-day review.
 ---
 
 # Etsy Listing SEO
@@ -15,8 +15,10 @@ times a year, so Step 0 checks for anything newer.
 
 ## Where the rules come from
 
-Every SEO rule in this skill comes from Etsy's published guidance or from the research cited in the
-reference files. Keep it that way while running it:
+Every SEO rule in this skill comes from Etsy's published guidance, from the research cited in the
+reference files, or from a rule the seller explicitly asked to build into the skill. Rules of the last
+kind are labelled "seller's rule" with their date; the keyword target filter (KD 0-34, Score 45-100,
+rising trend, highest volume) is one. Keep it that way while running it:
 
 - Follow what the seller asks for in the current conversation, and say in the result that it was the
   seller's choice.
@@ -125,23 +127,43 @@ much by category to quote; compare the listing with the shop's own listings and 
 
 ### Step 3: Research keywords
 
-Follow `references/keyword-research.md`. In short:
+Follow `references/keyword-research.md`, which follows Alura's own four-step method. In short:
 
-1. Write seed phrases from what the item is, its material, style, who it is for, the occasion and the use.
-2. List the **protected terms**: search terms that already bring visits or orders to this listing.
-3. Expand two or three seeds with `get_related_keywords`, then compare all candidates in one
-   `get_keyword_metrics` call (up to 50 keywords).
-4. Keep only phrases that accurately describe this exact item **and have evidence that buyers search
-   them**: they bring visits in the shop's own search terms, show search volume in the keyword tool, or
-   Etsy's search bar suggests them. "No data" is not evidence. Among the phrases that pass, prefer
-   specific multi-word phrases with real demand and beatable competition over broad head terms.
-5. For a seasonal item check `get_keyword_history`; for the main phrase, optionally check who wins it
-   with `get_keyword_top_results` (costly, use once).
-6. Similar listings in one shop may share keywords. Etsy's guidance asks for varied tags within a
-   listing and says nothing against sharing them across listings. Never swap a phrase buyers search for
-   one they do not in order to make a listing's tags different from another listing's.
+1. **Ideas.** Write 5-8 seed phrases: what the item is, who it is for, where or when it is used, what it
+   is made of or styled like, and why someone buys it. List the **protected terms**: search terms that
+   already bring visits or orders to this listing.
+2. **Deep dive.** Page through `get_related_keywords` for the 2-4 strongest seeds (25 phrases a page,
+   metrics included, 1 credit a page) until there are 25-40 relevant candidates. Optionally read the
+   tags of top listings for the main phrase (`get_keyword_top_results`, then `get_products`).
+3. **Validate.** Fetch metrics for seeds and protected terms that have none in one `get_keyword_metrics`
+   call. Get Alura's KD and Score where possible: the connector does not return them, so ask the seller
+   for a Bulk Search paste or export, or read them in a browser where the seller is signed in to Alura
+   (section 3 of the reference). Then rank everything with the bundled script:
 
-Third-party search volumes are estimates. Use them to compare phrases with each other, never as exact
+   ```bash
+   python scripts/rank_keywords.py related1.json related2.json metrics.json [alura_export.csv] \
+       --exclude "words that are not true of the item"
+   ```
+
+   Save tool results as a JSON list of flat records (`keyword`, `etsy_monthly`, `competition_level`,
+   `competing_listings`, `change_3m`, `change_yoy`, `as_of`, plus `kd` and `score` when known), copying
+   each figure exactly from the tool result. The script also reads a connector result saved whole, and
+   any CSV with a keyword column.
+
+4. **Choose**, in this order:
+   - Relevance: only phrases that accurately describe this exact item.
+   - Evidence: only phrases buyers search (shop search terms, Alura Etsy volume, Etsy suggestions).
+     "No data" is not evidence.
+   - Protected terms stay, whatever their numbers.
+   - **Target filter (seller's rule, 2026-12-08): first try KD 0-34, Score 45-100, rising search trend,
+     highest Etsy volume.** Fill from tier 1, then tier 2, then tier 3. Where KD and Score are missing,
+     the script uses competition level very low or low in place of KD and says Score was not checked.
+   - Build the 13 tags with Alura's 4-6-3 formula: 4 core, 6 long-tail, 3 exploratory.
+5. For a seasonal item check `get_keyword_history`, and check the `as_of` date before trusting a trend.
+6. Similar listings in one shop may share keywords. Never swap a phrase buyers search for one they do
+   not in order to make a listing's tags different from another listing's.
+
+Alura's volumes, KD and Score are estimates. Use them to compare phrases with each other, never as exact
 counts. The shop's own search terms outrank any estimate.
 
 ### Step 4: Write the fields
@@ -232,7 +254,9 @@ Lead with the copy, because that is what the seller came for. Use this shape unl
 <description>
 
 **Tag evidence**
-<one line: each new or changed tag with its estimated monthly searches, or "shop search term" / "Etsy suggestion">
+<a compact table, one row per tag: Etsy searches/mo, KD, Score, 3m and 1y trend, tier, 4-6-3 group.
+Write "proxy" where competition level stood in for KD and "not checked" where Score was unavailable;
+for a tag backed by the shop's own data, say "shop search term".>
 
 **Why this should rank better**
 <2-4 short lines: the diagnosis, the main changes, the terms kept because they already bring visits>
@@ -290,8 +314,11 @@ When no Etsy data tool is available, still deliver a full pass:
 
 - Ask for the listing text (or read the link or attachment) and any stats the seller can paste from Shop
   Manager: visits, orders, and the search terms table.
-- Build keyword candidates from the item itself, Etsy's search-bar suggestions the seller can paste, and
-  web search for how buyers phrase the item. Say plainly that no search-volume data was available.
+- If the seller uses Alura's web app, ask for a Bulk Search paste or CSV export of candidate phrases and
+  rank it with `scripts/rank_keywords.py`, so the target filter still applies.
+- Otherwise build keyword candidates from the item itself, Etsy's search-bar suggestions the seller can
+  paste, and web search for how buyers phrase the item. Say plainly that no search-volume data was
+  available.
 - Write, check and validate exactly as above, then hand over copy for the seller to paste into Etsy.
 
 ## Things this skill never does
@@ -323,8 +350,9 @@ the alternative.
 | `references/shop-profile.md` | Every run: shop defaults, product type, output and apply preferences |
 | `references/ranking-factors.md` | Explaining why something matters, settling a "does X affect rank" question, myths |
 | `references/listing-fields.md` | Writing or checking any field: limits, formulas, examples, photo and shop-level checks |
-| `references/keyword-research.md` | Any keyword work: tool sequence, credit budget, selection rules, seasonality |
+| `references/keyword-research.md` | Any keyword work: the target filter, Alura's metrics, getting KD and Score, the four-step workflow, 4-6-3 tags, seasonality |
 | `references/compliance.md` | Every listing before presenting: Creativity Standards, image and AI rules, IP, claims |
 | `references/diagnostics.md` | Shop audits, traffic or sales drops, Etsy Ads decisions, the 30-day review |
 | `references/google-ai-visibility.md` | Google ranking, alt text, external traffic, AI shopping assistants |
+| `scripts/rank_keywords.py` | Step 3: rank Alura keyword data with the target filter; merges connector JSON with an Alura app CSV |
 | `scripts/check_listing.py` | Step 6: validate a draft against Etsy's limits and common ranking mistakes |
